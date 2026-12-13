@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kessler County Land Bank · Download</title>
+<meta name="description" content="A story game you play in your web browser, on your own computer. Free download for Windows and Mac.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #1f2f2d, #0c1111 70%); color: #ece4d2;
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 620px; padding: 56px 22px 40px; text-align: center; }
+  .icon { width: 112px; height: 112px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  h1 { font: 400 2.3rem/1.15 Georgia, "Times New Roman", serif; margin: 18px 0 8px; letter-spacing: .01em; }
+  .lead { color: #c9c2b2; margin: 0 0 30px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 280px; padding: 18px 30px; border-radius: 14px;
+    background: #e6c36d; color: #1b1a14; font-weight: 650; font-size: 1.2rem; text-decoration: none; border: 0; cursor: pointer;
+    box-shadow: 0 8px 26px rgba(230,195,109,.22); }
+  .btn:hover { background: #f0d080; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #9fd3c7; outline-offset: 3px; }
+  .size { display: block; margin-top: 10px; font-size: .92rem; color: #a9a291; }
+  .other { margin-top: 14px; font-size: .95rem; }
+  .other a, .other button { color: #9fd3c7; background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+  .steps { text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px 22px 8px; margin: 30px 0 0; }
+  .steps h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .steps ol { margin: 0; padding-left: 1.3em; }
+  .steps li { margin: 0 0 12px; }
+  .say { display: inline-block; background: #24302e; border-radius: 6px; padding: 0 6px; }
+  .notes { margin-top: 36px; font-size: .9rem; color: #a9a291; }
+  .notes p { margin: 6px 0; }
+  .phone { background: rgba(255,255,255,.05); border-radius: 14px; padding: 18px; margin-bottom: 24px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1>Kessler County Land Bank</h1>
+  <p class="lead">A story game you play in your web browser, on your own computer. About 1½–2 hours. Free.</p>
+
+  <div class="phone" id="phone" hidden>
+    <strong>This game runs on a Windows PC or a Mac.</strong><br>
+    Open this page on your computer to download it.
+    <div class="other"><button type="button" id="copy">Copy the link</button> <span id="copied" hidden>· Copied</span></div>
+  </div>
+
+  <div id="pick">
+    <a class="btn" id="dl" href="Kessler-County-Land-Bank-Windows.exe" download>Download</a>
+    <span class="size" id="size"></span>
+    <div class="other" id="otherline"></div>
+  </div>
+
+  <section class="steps" id="steps-win" hidden aria-live="polite">
+    <h2>Then, on Windows</h2>
+    <ol>
+      <li>Open the downloaded file (click it in your browser's downloads, or find it in your Downloads folder). If your browser asks, choose <b>Keep</b>.</li>
+      <li>Windows will probably say <span class="say">Windows protected your PC</span>. Click <b>More info</b>, then <b>Run anyway</b>. You only see this once. It appears because the game was made by a person, not a big company.</li>
+      <li>A small black window opens and the game appears in your browser. The first time, it downloads the game files first (a minute or two). <b>Keep the black window open while you play</b>; close it when you're done.</li>
+    </ol>
+  </section>
+
+  <section class="steps" id="steps-mac" hidden aria-live="polite">
+    <h2>Then, on a Mac</h2>
+    <ol>
+      <li>Open your <b>Downloads</b> folder and double-click <b>Kessler County Land Bank</b>. (You can drag it to Applications first if you like.)</li>
+      <li>macOS will say it can't check the app. Click <b>Done</b> (not Move to Trash).</li>
+      <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to Kessler County Land Bank. Enter your password if asked, then click <b>Open</b>. You only do this once. It appears because the game was made by a person, not a big company.</li>
+      <li>A small Terminal window opens and the game appears in your browser. The first time, it downloads the game files first (a minute or two). <b>Keep that window open while you play</b>; close it when you're done.</li>
+    </ol>
+  </section>
+
+  <div class="notes">
+    <p><b>A work of fiction.</b> The county, the organization and every person in it are invented.</p>
+    <p><b>Content note:</b> psychological horror for adults (old age, loneliness, loss, institutions that fail people). No gore.</p>
+    <p>Your progress is saved on your computer. Open the app again to carry on. Updates install by themselves. To start over, press Ctrl + Shift + Home in the game. Nothing about you is collected or sent.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var F = {
+    win: { href: 'Kessler-County-Land-Bank-Windows.exe', label: 'Download for Windows', size: 'Windows 10 or 11 · 100 MB', steps: 'steps-win' },
+    mac: { href: 'Kessler-County-Land-Bank-Mac.zip', label: 'Download for Mac', size: 'macOS 12 or newer · 91 MB', steps: 'steps-mac' }
+  };
+  var ua = navigator.userAgent;
+  var touch = navigator.maxTouchPoints > 1;
+  var phone = /Android|iPhone|iPod|iPad|Mobile/.test(ua) || (/Macintosh/.test(ua) && touch);
+  var os = /Windows/.test(ua) ? 'win' : (/Macintosh|Mac OS X/.test(ua) ? 'mac' : null);
+  var dl = document.getElementById('dl'), size = document.getElementById('size'), other = document.getElementById('otherline');
+  function choose(k) {
+    var f = F[k], o = k === 'win' ? 'mac' : 'win';
+    dl.href = f.href; dl.textContent = f.label; size.textContent = f.size;
+    other.innerHTML = '';
+    var b = document.createElement('button'); b.type = 'button';
+    b.textContent = k === 'win' ? 'Using a Mac? Get the Mac version' : 'Using Windows? Get the Windows version';
+    b.onclick = function () { choose(o); hideSteps(); };
+    other.appendChild(b);
+    dl.setAttribute('data-steps', f.steps);
+  }
+  function hideSteps() { document.getElementById('steps-win').hidden = true; document.getElementById('steps-mac').hidden = true; }
+  dl.addEventListener('click', function () { hideSteps(); document.getElementById(dl.getAttribute('data-steps')).hidden = false; });
+  if (phone) {
+    document.getElementById('phone').hidden = false;
+    document.getElementById('pick').hidden = true;
+    document.getElementById('copy').onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { document.getElementById('copied').hidden = false; }, function () {});
+    };
+  }
+  choose(os || 'win');
+  if (!os) size.textContent = 'This game runs on Windows 10/11 or macOS 12 or newer.';
+})();
+</script>
+</body>
+</html>
