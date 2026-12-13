@@ -21,7 +21,7 @@ About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 1. Click the Windows download. If your browser asks, choose **Keep**.
 2. Double-click the downloaded file.
 3. Windows will probably say **"Windows protected your PC"**. Click **More info**, then **Run anyway**. (This appears because the game comes from a person, not a big company. You only see it once.)
-4. A small black window opens and your browser shows the game. **Keep the black window open while you play.** Close it when you're done.
+4. A small black window opens and your browser shows the game. **KEEP THE BLACK WINDOW OPEN WHILE YOU PLAY. CLOSING IT STOPS THE GAME.** You can minimise it. Close it when you're done. Closed it by accident? Nothing is lost: open the game again the same way and it carries on where you left off.
 
 ## Mac
 
@@ -29,7 +29,7 @@ About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 2. Double-click **Kessler County Land Bank**.
 3. The first time, macOS says it can't check the app. Click **Done** (not Move to Trash).
 4. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to the message about Kessler County Land Bank. Enter your password if it asks, then click **Open**. (You only do this once. It appears because the game comes from a person, not a big company.)
-5. A small Terminal window opens and your browser shows the game. **Keep that window open while you play.** Close it when you're done.
+5. A small Terminal window opens and your browser shows the game. **KEEP THAT WINDOW OPEN WHILE YOU PLAY. CLOSING IT STOPS THE GAME.** You can minimise it. Close it when you're done. Closed it by accident? Nothing is lost: open the game again the same way and it carries on where you left off.
 
 ## Good to know
 
