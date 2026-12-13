@@ -1,8 +1,0 @@
-# Launchers keep their exact bytes (CRLF for Windows, LF for macOS).
-*.bat -text
-*.command -text
-*.sh text eol=lf
-*.mp4 binary
-*.mp3 binary
-*.jpg binary
-*.png binary

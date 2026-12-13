@@ -1,83 +1,40 @@
 # Kessler County Land Bank
 
-A single-player story game that takes place entirely inside a website. You play it in your own web browser, on your own computer, with no internet connection needed to play.
+A single-player story game that you play in your web browser, on your own computer.
 
-**This is a work of fiction.** The county, the city, the organization and every person in it are invented. Any resemblance to real people or organizations is coincidental.
+**This is a work of fiction.** The county, the organization and every person in it are invented.
+**Content note:** psychological horror for adults (old age, loneliness, loss, institutions that fail people). No gore.
+About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 
-**Content note:** psychological horror for adults. Themes include old age, loneliness, loss and institutions that fail people. There is no gore.
+## Download
 
-**Please don't open the game's folders** (`content`, `server` and the others) while you play. They contain the story's secrets. Everything you need is in the website.
+| Your computer | Download |
+| --- | --- |
+| **Windows 10 / 11** | [Kessler-County-Land-Bank-Windows.exe](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Windows.exe) |
+| **Mac** (2020 or newer, Apple chip) | [Kessler-County-Land-Bank-Mac.zip](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Mac.zip) |
+| **Older Mac** (Intel chip) | [Kessler-County-Land-Bank-Mac-Intel.zip](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Mac-Intel.zip) |
 
----
+(Not sure which Mac you have? Apple menu > About This Mac. "Chip: Apple M…" means the first one.)
 
-## What you need
+## Windows
 
-- A Windows 10/11 or macOS computer.
-- A current web browser: Chrome, Edge, Firefox or Safari. A window at least 1280 × 720 is best.
-- An internet connection the first time you start the game (see below). After that you can play offline.
-- Sound or headphones for parts of the game.
-- About 1½ to 2 hours. You can stop at any time; your progress is saved.
+1. Click the Windows download. If your browser asks, choose **Keep**.
+2. Double-click the downloaded file.
+3. Windows will probably say **"Windows protected your PC"**. Click **More info**, then **Run anyway**. (This appears because the game comes from a person, not a big company. You only see it once.)
+4. A small black window opens and your browser shows the game. **Keep the black window open while you play.** Close it when you're done.
 
-## Getting the game
+## Mac
 
-1. Open the download link you were given. Your browser downloads a `.zip` file.
-2. **Unzip it.** Windows: right-click the file, choose **Extract All…**, then **Extract**. Mac: double-click the file.
-3. Open the new folder. That's the game. You can move the folder anywhere you like (for example to your Desktop).
+1. Click the Mac download. The app appears in your Downloads folder. You can drag it to Applications if you like.
+2. Double-click **Kessler County Land Bank**.
+3. The first time, macOS says it can't check the app. Click **Done** (not Move to Trash).
+4. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to the message about Kessler County Land Bank. Enter your password if it asks, then click **Open**. (You only do this once. It appears because the game comes from a person, not a big company.)
+5. A small Terminal window opens and your browser shows the game. **Keep that window open while you play.** Close it when you're done.
 
-The first time you start it, the game downloads **Node.js** (about 35–50 MB, free, from nodejs.org) into its own `runtime` folder. It needs Node.js to run a small web server on your computer. This happens once and installs nothing elsewhere on your computer. If you already have Node.js 18 or newer, the game uses yours.
+## Good to know
 
-## Updates
-
-Each time you start the game, it checks for a newer version and, if there is one, downloads and installs it by itself. Your progress is kept. If you are offline, the game simply starts the version you have.
-
-## Installing Node.js yourself (only if the automatic download fails)
-
-1. Go to <https://nodejs.org> and download the **LTS** version for your computer (`.msi` for Windows, `.pkg` for Mac).
-2. Open it and follow the steps, keeping the default options.
-3. Start the game again.
-
-## Starting the game
-
-**Windows:** double-click **`Start Game (Windows).bat`**.
-
-- The first time, Windows may show "Windows protected your PC" or "Do you want to run this file?". Click **More info**, then **Run anyway** (or **Run**). This appears because the launcher is not signed by a publisher; it only starts the game on your computer.
-- Run it from the unzipped folder, not from inside the `.zip` file.
-
-**macOS:** double-click **`Start Game (Mac).command`**.
-
-- The first time, macOS may say it can't be opened because it is from an unidentified developer. **Right-click** (or Control-click) the file, choose **Open**, then click **Open** again. You only need to do this once.
-- If macOS says the file can't be executed, open Terminal, type `chmod +x ` (with a space), drag the file into the Terminal window, press Return, and try again.
-
-A small window opens and says **"The game is running"**, and your browser opens the game. Keep that small window open while you play (you can minimise it).
-
-If you start the game when it is already running, your browser simply opens it again.
-
-**Is it running?** If the small window says "The game is running", it is. If the browser shows "This site can't be reached", the game isn't running: start it again.
-
-## Stopping the game
-
-Close the small "game is running" window, or double-click **`Stop Game (Windows).bat`** / **`Stop Game (Mac).command`**. Your progress is saved automatically.
-
-## Saving and starting over
-
-- Progress is saved automatically, all the time, on your computer. It survives closing the browser, stopping the game and restarting your computer. Start the game again to carry on.
-- **To start over from the beginning:** press **Ctrl + Shift + Home** at any time while the game is open, then choose **Start over**. (Or, in the game's website, scroll to the bottom of any page, click **Site preferences**, then **Clear saved data…**.) This can't be undone. Handy if you share the computer with someone who wants to play too.
-- The save file is `saves/save.json`. You never need to edit it.
-
-## Tips
-
-- Everything happens inside the website. Read, look around, follow your curiosity.
-- Some things take a few minutes to happen, the way they would in real life. If you are waiting, look around the site.
-- You never need to search the web: everything you need is in the game.
-
-## Troubleshooting
-
-- **The browser didn't open:** open your browser and go to the address shown in the small window (it looks like `http://127.0.0.1:47318/`).
-- **The first start says Node.js could not be downloaded:** check the internet connection and start the game again, or install Node.js yourself (see above).
-- **"No free local port":** close other programs and start the game again.
-- **Text is too small:** use your browser's zoom (Ctrl + / Cmd +), or Site preferences at the bottom of the game's pages.
-- **Antivirus or firewall prompts:** the game only listens on your own computer (address 127.0.0.1). Other devices cannot reach it. It is safe to allow.
-
-## Privacy
-
-The game itself never connects to the internet, collects nothing, and sends nothing anywhere. Everything stays in this folder. The only internet use is by the start-up window: downloading Node.js the first time (from nodejs.org), and checking for and downloading game updates (from the game's download page on GitHub). Nothing about you or your progress is sent.
+- **Playing again later:** open the app again. You carry on where you left off.
+- **Updates** install by themselves when you open the game (if you're online). Your progress is kept.
+- **Start over from the beginning:** press **Ctrl + Shift + Home** while the game is open.
+- **The game works offline.** Only the app's start-up checks for updates. Nothing about you is collected or sent.
+- If your browser doesn't open by itself, type the address shown in the small window (it looks like `http://127.0.0.1:47318/`).
