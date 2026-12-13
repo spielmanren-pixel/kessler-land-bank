@@ -1,0 +1,14 @@
+{
+  "name": "arg-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local game server (no dependencies). See README.md.",
+  "scripts": {
+    "start": "node server/main.js",
+    "stop": "node server/stop.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "updates": "spielmanren-pixel/kessler-land-bank",
+  "branch": "main",
+  "files": [
+    "README.md",
+    "package.json",
+    "Start Game (Windows).bat",
+    "Start Game (Mac).command",
+    "Stop Game (Windows).bat",
+    "Stop Game (Mac).command",
+    ".gitattributes",
+    "launcher",
+    "server",
+    "public",
+    "content",
+    "licenses",
+    "version.json",
+    "saves",
+    ".gitignore"
+  ]
+}
