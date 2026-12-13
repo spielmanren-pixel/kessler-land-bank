@@ -24,7 +24,11 @@
     });
     title.appendChild(w); title.appendChild(document.createTextNode(' '));
   });
-  function anim(s, cls, ms) { s.classList.remove('pop', 'flip'); void s.offsetWidth; s.classList.add(cls); setTimeout(function () { s.classList.remove(cls); }, ms); }
+  var KF = {
+    pop: [{ transform: 'scale(1)' }, { transform: 'scale(2) rotate(25deg)', offset: 0.3 }, { transform: 'scale(.7) rotate(-15deg)', offset: 0.6 }, { transform: 'scale(1)' }],
+    flip: [{ transform: 'rotateY(0) scale(1)' }, { transform: 'rotateY(180deg) scale(1.5)' }, { transform: 'rotateY(360deg) scale(1)' }]
+  };
+  function anim(s, kind, ms) { if (s.animate) s.animate(KF[kind], { duration: ms, easing: 'ease-in-out' }); }
   function letterPop(s, idx) {
     anim(s, 'pop', 600);
     tone(scaleHz(idx + 7), 'triangle', 0.35, 0.22); tone(scaleHz(idx + 14), 'sine', 0.3, 0.1);
@@ -67,70 +71,16 @@
   }
   nextCursor(); setInterval(nextCursor, 1000);
 
-  /* ---------- Critters floating up ---------- */
-  var critters = document.getElementById('critters');
-  function critter() {
-    var el = document.createElement('div'); el.className = 'critter';
-    var i = document.createElement('i'); i.textContent = pick(PARTY); el.appendChild(i);
-    el.style.left = rnd(0, 96) + 'vw';
-    el.style.setProperty('--s', Math.round(rnd(28, 96)) + 'px');
-    el.style.setProperty('--t', rnd(5, 12).toFixed(1) + 's');
-    el.style.setProperty('--x', Math.round(rnd(-30, 30)) + 'vw');
-    el.style.setProperty('--r', Math.round(rnd(-900, 900)) + 'deg');
-    el.style.setProperty('--w', rnd(0.3, 1).toFixed(2) + 's');
-    el.addEventListener('pointerdown', function (e) {
-      e.stopPropagation(); boot();
-      burst(e.clientX, e.clientY, 80); emojiBurst(e.clientX, e.clientY, 8, i.textContent);
-      sfx(pick(['pop', 'squeak', 'neigh', 'honk', 'boing', 'zap', 'kaching', 'laugh', 'quack', 'sproing']));
-      el.remove();
-    });
-    el.addEventListener('animationend', function (e) { if (e.target === el) el.remove(); });
-    critters.appendChild(el);
-  }
-  for (var c = 0; c < 16; c++) setTimeout(critter, c * 200);
-  setInterval(function () { if (!document.hidden && critters.childElementCount < (calm ? 10 : 48)) critter(); }, calm ? 1400 : 230);
-
-  /* ---------- Flyers with rainbow trails, and a hamster parade ---------- */
-  var flyers = [];
-  function flyer(opts) {
-    opts = opts || {};
-    var el = document.createElement('div'); var back = opts.back !== undefined ? opts.back : Math.random() < 0.5;
-    el.className = 'flyer' + (back ? ' back' : '') + (opts.hop ? ' hop' : '');
-    el.textContent = opts.e || pick(['🦄', '🦄', '🦄', '🐹', '🚀', '🌈', '🦄', '🐬', '🦋', '🛸']);
-    el.style.top = (opts.top !== undefined ? opts.top : rnd(10, 75)) + 'vh';
-    el.style.setProperty('--s', (opts.s || Math.round(rnd(50, 110))) + 'px');
-    el.style.setProperty('--t', (opts.t || rnd(3, 6)).toFixed(1) + 's');
-    if (opts.trail !== false) flyers.push(el);
-    document.body.appendChild(el);
-    el.addEventListener('animationend', function (e) {
-      if (e.animationName === 'hop') return;
-      el.remove(); var k = flyers.indexOf(el); if (k >= 0) flyers.splice(k, 1);
-    });
-    if (!opts.quiet) sfx(pick(['neigh', 'whoosh', 'slideUp', 'zap', 'siren', 'pewpew']));
-  }
-  function parade() {
-    var back = Math.random() < 0.5, top = rnd(72, 82);
-    flyer({ e: '🦄', back: back, top: top - 3, s: 90, t: 6, hop: true });
-    for (var i = 1; i <= 9; i++) (function (i) {
-      setTimeout(function () { flyer({ e: i === 9 ? '🌈' : '🐹', back: back, top: top, s: 56, t: 6, hop: true, trail: false, quiet: true }); if (i % 3 === 0) sfx('squeak'); }, i * 160);
-    })(i);
-    sfx('kazoo');
-  }
-  setTimeout(flyer, 800);
-  setInterval(function () { if (!document.hidden) flyer(); }, calm ? 9000 : 1500);
-  setTimeout(parade, 4000);
-  setInterval(function () { if (!document.hidden && !calm) parade(); }, 11000);
-
   /* ---------- Canvas: confetti, fireworks, emoji, the mouse trail ---------- */
   var cv = document.getElementById('fx'); var ctx = cv.getContext('2d');
-  var W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = 0, H = 0, DPR = Math.min(1.5, window.devicePixelRatio || 1);
   function size() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
   size(); addEventListener('resize', size);
   var sprites = {};
   function sprite(e) {
     if (sprites[e]) return sprites[e];
-    var c = document.createElement('canvas'); c.width = c.height = 72; var x = c.getContext('2d');
-    x.font = '56px ' + EMOJI_FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 36, 40);
+    var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d');
+    x.font = '100px ' + EMOJI_FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 64, 71);
     return (sprites[e] = c);
   }
   var parts = [], emos = []; var MAX = calm ? 300 : 1400, MAXE = calm ? 40 : 220;
@@ -166,7 +116,65 @@
     for (var j = 0; j < 5; j++) emo(x, H, (left ? 1 : -1) * rnd(4, 11), -rnd(H / 60, H / 35));
     sfx(pick(['pop', 'boom', 'cork']));
   }
-  function rain() { for (var i = 0; i < (calm ? 1 : 4); i++) confetti(rnd(0, W), -10, rnd(-1, 1), rnd(1, 3)); if (!calm && Math.random() < 0.06) emo(rnd(0, W), -30, rnd(-1, 1), rnd(1, 3), null, null, 0.05); }
+  function rain() { for (var i = 0; i < (calm ? 1 : Math.round(4 * q)); i++) confetti(rnd(0, W), -10, rnd(-1, 1), rnd(1, 3)); if (!calm && Math.random() < 0.06) emo(rnd(0, W), -30, rnd(-1, 1), rnd(1, 3), null, null, 0.05); }
+
+  /* ---------- Critters floating up, flyers and the hamster parade (drawn on the canvas below) ---------- */
+  var crits = [], flyers = [];
+  function critter() {
+    var e = pick(PARTY);
+    crits.push({ e: e, img: sprite(e), x0: rnd(0, 0.96) * W, dx: rnd(-0.3, 0.3) * W, s: rnd(28, 96), t0: performance.now(), dur: rnd(5, 12) * 1000,
+      rot: rnd(-15.7, 15.7), w: rnd(0.3, 1) * 1000, ph: rnd(0, 1) });
+  }
+  function critAt(c, t) {
+    var p = (t - c.t0) / c.dur, wig = alt((t - c.t0) / c.w + c.ph);
+    return { p: p, x: c.x0 + c.dx * p + c.s * 0.6, y: H * 1.12 - c.s * 0.6 - H * 1.3 * p, a: c.rot * p + (wig * 2 - 1) * 0.436, k: 1 + 0.3 * wig };
+  }
+  function alt(x) { var f = x % 2; f = f > 1 ? 2 - f : f; return 0.5 - 0.5 * Math.cos(Math.PI * f); }
+  function popCritterAt(x, y) {
+    var t = performance.now();
+    for (var i = crits.length - 1; i >= 0; i--) {
+      var c = crits[i], at = critAt(c, t), r = c.s * 0.65 * at.k;
+      if ((x - at.x) * (x - at.x) + (y - at.y) * (y - at.y) < r * r) {
+        crits.splice(i, 1);
+        burst(x, y, 80); emojiBurst(x, y, 8, c.e);
+        sfx(pick(['pop', 'squeak', 'neigh', 'honk', 'boing', 'zap', 'kaching', 'laugh', 'quack', 'sproing']));
+        return true;
+      }
+    }
+    return false;
+  }
+  function flyer(opts) {
+    opts = opts || {};
+    var e = opts.e || pick(['🦄', '🦄', '🦄', '🐹', '🚀', '🌈', '🦄', '🐬', '🦋', '🛸']);
+    flyers.push({ img: sprite(e), back: opts.back !== undefined ? opts.back : Math.random() < 0.5, t0: performance.now(), dur: (opts.t || rnd(3, 6)) * 1000,
+      top: opts.top !== undefined ? opts.top : rnd(10, 75), s: opts.s || Math.round(rnd(50, 110)), hop: !!opts.hop, trail: opts.trail !== false });
+    if (!opts.quiet) sfx(pick(['neigh', 'whoosh', 'slideUp', 'zap', 'siren', 'pewpew']));
+  }
+  function parade() {
+    var back = Math.random() < 0.5, top = rnd(72, 82);
+    flyer({ e: '🦄', back: back, top: top - 3, s: 90, t: 6, hop: true });
+    for (var i = 1; i <= 9; i++) (function (i) {
+      setTimeout(function () { flyer({ e: i === 9 ? '🌈' : '🐹', back: back, top: top, s: 56, t: 6, hop: true, trail: false, quiet: true }); if (i % 3 === 0) sfx('squeak'); }, i * 160);
+    })(i);
+    sfx('kazoo');
+  }
+  function drawCritters(t) {
+    for (var i = crits.length - 1; i >= 0; i--) {
+      var c = crits[i], at = critAt(c, t);
+      if (at.p >= 1) { crits[i] = crits[crits.length - 1]; crits.pop(); continue; }
+      var sz = c.s * 1.15 * at.k, co = Math.cos(at.a) * DPR, si = Math.sin(at.a) * DPR;
+      ctx.setTransform(co, si, -si, co, at.x * DPR, at.y * DPR); ctx.drawImage(c.img, -sz / 2, -sz / 2, sz, sz);
+    }
+    for (var j = flyers.length - 1; j >= 0; j--) {
+      var f = flyers[j], p = (t - f.t0) / f.dur;
+      if (p >= 1) { flyers.splice(j, 1); continue; }
+      var x = (f.back ? 1.1 - 1.25 * p : -0.15 + 1.25 * p) * W + f.s * 0.6;
+      var y = f.top / 100 * H + f.s * 0.6 - (f.hop ? alt((t - f.t0) / 300) * H * 0.03 : 0), fs = f.s * 1.15;
+      ctx.setTransform(f.back ? -DPR : DPR, 0, 0, DPR, x * DPR, y * DPR); ctx.drawImage(f.img, -fs / 2, -fs / 2, fs, fs);
+      if (f.trail && (frameNo & 1) === 0) for (var k = 0; k < 7; k++) spark(x + (f.back ? 30 : -30), y + (k - 3) * 6, rnd(-0.4, 0.4), 0, COLORS[k], 45);
+    }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
 
   // The mouse trail: a rainbow ribbon, sparks, falling emoji, rings and orbiting friends.
   var trail = [], mouse = { x: -999, y: -999, last: 0, px: 0, py: 0 }, lastEmo = 0, lastNote = 0, hueBase = 0;
@@ -205,22 +213,32 @@
     }
   }
 
-  var lastRocket = 0, lastCannon = 0, cannonLeft = true, frameNo = 0;
+  var lastRocket = 0, lastCannon = 0, cannonLeft = true, frameNo = 0, prevT = 0, avgDt = 16, lastTune = 0, q = 1;
+  var BASE_MAX = MAX, BASE_MAXE = MAXE;
+  function tune(t) {
+    var dt = prevT ? Math.min(100, t - prevT) : 16; prevT = t; avgDt = avgDt * 0.92 + dt * 0.08;
+    if (t - lastTune < 700) return; lastTune = t;
+    if (avgDt > 21 && q > 0.35) q = Math.max(0.35, q - 0.1); else if (avgDt < 18 && q < 1) q = Math.min(1, q + 0.05);
+    MAX = Math.round(BASE_MAX * q); MAXE = Math.round(BASE_MAXE * q);
+  }
   function frame(t) {
+    tune(t);
     ctx.clearRect(0, 0, W, H);
     hueBase = (hueBase + 6) % 360;
     if (!document.hidden) rain();
+    drawCritters(t);
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i]; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life--;
       if (p.k === 'c') {
         p.vx *= 0.99; p.a += p.va;
-        var sq = Math.abs(Math.cos(p.a * 2));
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-        ctx.fillRect(-p.w / 2, -p.h / 2 * sq, p.w, p.h * sq + 0.5); ctx.restore();
+        var sq = Math.abs(Math.cos(p.a * 2)), co = Math.cos(p.a) * DPR, si = Math.sin(p.a) * DPR;
+        ctx.setTransform(co, si, -si, co, p.x * DPR, p.y * DPR); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2 * sq, p.w, p.h * sq + 0.5);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       } else if (p.k === 's') {
         p.vx *= 0.97; p.vy *= 0.97;
         ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); ctx.globalAlpha = 1;
       } else if (p.k === 'o') {
         p.r += p.vr; ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.strokeStyle = p.c; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
@@ -228,18 +246,17 @@
         spark(p.x, p.y, rnd(-0.5, 0.5), rnd(0, 1), '#fff6a0', 20);
         if (p.vy >= -1) { burst(p.x, p.y, 120); emojiBurst(p.x, p.y, 4); sfx(pick(['boom', 'boom', 'crackle'])); p.life = 0; }
       }
-      if (p.life <= 0 || p.y > H + 40) parts.splice(i, 1);
+      if (p.life <= 0 || p.y > H + 40) { parts[i] = parts[parts.length - 1]; parts.pop(); }
     }
     for (var e = emos.length - 1; e >= 0; e--) {
       var m = emos[e]; m.vy += m.g; m.x += m.vx; m.y += m.vy; m.a += m.va; m.life--;
-      ctx.save(); ctx.globalAlpha = Math.min(1, m.life / 25); ctx.translate(m.x, m.y); ctx.rotate(m.a);
-      ctx.drawImage(m.img, -m.s / 2, -m.s / 2, m.s, m.s); ctx.restore();
-      if (m.life <= 0 || m.y > H + 60) emos.splice(e, 1);
+      var mc = Math.cos(m.a) * DPR, ms = Math.sin(m.a) * DPR;
+      ctx.globalAlpha = Math.min(1, m.life / 25); ctx.setTransform(mc, ms, -ms, mc, m.x * DPR, m.y * DPR);
+      ctx.drawImage(m.img, -m.s / 2, -m.s / 2, m.s, m.s);
+      if (m.life <= 0 || m.y > H + 60) { emos[e] = emos[emos.length - 1]; emos.pop(); }
     }
-    if ((frameNo++ & 1) === 0) flyers.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      for (var k = 0; k < 7; k++) spark(r.left + r.width / 2 + (el.classList.contains('back') ? 30 : -30), r.top + r.height / 2 + (k - 3) * 6, rnd(-0.4, 0.4), 0, COLORS[k], 45);
-    });
+    frameNo++;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
     drawTrail(t);
     if (!document.hidden) {
       if (t - lastRocket > (calm ? 4000 : 650)) { lastRocket = t; rocket(); }
@@ -248,13 +265,20 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  for (var c0 = 0; c0 < 16; c0++) setTimeout(critter, c0 * 200);
+  setInterval(function () { if (!document.hidden && crits.length < (calm ? 10 : Math.round(48 * q))) critter(); }, calm ? 1400 : 230);
+  setTimeout(flyer, 800);
+  setInterval(function () { if (!document.hidden) flyer(); }, calm ? 9000 : 1500);
+  setTimeout(parade, 4000);
+  setInterval(function () { if (!document.hidden && !calm) parade(); }, 11000);
 
   /* ---------- Beat bumps, shakes and the big drop (visual side) ---------- */
   var mainEl = document.querySelector('main'), raysEl = document.querySelector('.rays'), haloEl = document.querySelector('.halo');
   function beat(strong) {
     if (calm || document.hidden || !title.animate) return;
     title.animate([{ transform: 'scale(' + (strong ? 1.07 : 1.035) + ')' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
-    raysEl.animate([{ opacity: 0.45 }, { opacity: 0.28 }], { duration: 300 });
+    if (window.PartyBG && PartyBG.ok) PartyBG.beat(strong ? 1 : 0.6);
+    else raysEl.animate([{ opacity: 0.45 }, { opacity: 0.28 }], { duration: 300 });
   }
   function shake() {
     if (calm || !mainEl.animate) return;
@@ -265,7 +289,8 @@
     shake();
     for (var i = 0; i < (calm ? 1 : 5); i++) (function (i) { setTimeout(function () { burst(rnd(W * 0.1, W * 0.9), rnd(H * 0.1, H * 0.6), 130); emojiBurst(rnd(0, W), rnd(0, H * 0.5), 6); }, i * 110); })(i);
     cannon(true); cannon(false);
-    if (haloEl.animate) haloEl.animate([{ transform: 'scale(1.6) rotate(90deg)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 0.6 }], { duration: 700, easing: 'ease-out' });
+    if (window.PartyBG && PartyBG.ok) PartyBG.boom();
+    else if (haloEl.animate) haloEl.animate([{ transform: 'scale(1.6) rotate(90deg)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 0.6 }], { duration: 700, easing: 'ease-out' });
   }
 
   /* ---------- Sound ---------- */
@@ -439,7 +464,15 @@
 
   /* ---------- Clicks everywhere ---------- */
   addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('.dl, .critter, .ch, .wheel')) return;
+    if (e.target.closest && e.target.closest('.dl, .ch')) return;
+    if (popCritterAt(e.clientX, e.clientY)) return;
+    var wheels = document.querySelectorAll('.wheel');
+    for (var wi = 0; wi < wheels.length; wi++) {
+      var wr = wheels[wi].getBoundingClientRect();
+      if (e.clientX >= wr.left && e.clientX <= wr.right && e.clientY >= wr.top && e.clientY <= wr.bottom) {
+        sfx('squeak'); sfx('sproing'); burst(wr.left + wr.width / 2, wr.top + wr.height / 2, 60); emojiBurst(wr.left + wr.width / 2, wr.top, 10, '🐹'); return;
+      }
+    }
     burst(e.clientX, e.clientY, 100); emojiBurst(e.clientX, e.clientY, 7);
     sfx(pick(['pop', 'boing', 'zap', 'coin', 'squeak', 'laser', 'horn', 'boom', 'whistle', 'cowbell', 'honk', 'quack', 'sproing', 'kaching', 'bloop']));
     sfx(pick(['xylo', 'glock', 'chime', 'harp']));
@@ -461,10 +494,6 @@
     });
   });
   document.querySelector('.restart').addEventListener('mouseenter', function () { sfx('laugh'); });
-  document.querySelectorAll('.wheel').forEach(function (w) {
-    w.style.pointerEvents = 'auto';
-    w.addEventListener('pointerdown', function (e) { e.stopPropagation(); boot(); sfx('squeak'); sfx('sproing'); var r = w.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 60); emojiBurst(r.left + r.width / 2, r.top, 10, '🐹'); });
-  });
   // If the browser already allows sound (some do for sites people visit a lot), start straight away.
   try { if (AC) { ac = new AC(); if (ac.state === 'running') boot(); } } catch (e) { if (!started) ac = null; }
 })();
