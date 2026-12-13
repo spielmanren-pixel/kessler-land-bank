@@ -36,6 +36,6 @@ About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 - **Playing again later:** open the app again. You carry on where you left off.
 - **The first start needs internet** (the game downloads about 65 MB). After that it works offline.
 - **Updates** install by themselves when you open the game (if you're online). Your progress is kept.
-- **Start over from the beginning:** press **Ctrl + Shift + Home** while the game is open.
+- **Start over from the beginning:** press **Esc three times** while the game is open.
 - **The game works offline.** Only the app's start-up checks for updates. Nothing about you is collected or sent.
 - If your browser doesn't open by itself, type the address shown in the small window (it looks like `http://127.0.0.1:47318/`).
