@@ -10,9 +10,9 @@ About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 
 | Your computer | Download |
 | --- | --- |
-| **Windows 10 / 11** | [Kessler-County-Land-Bank-Windows.exe](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Windows.exe) |
-| **Mac** (2020 or newer, Apple chip) | [Kessler-County-Land-Bank-Mac.zip](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Mac.zip) |
-| **Older Mac** (Intel chip) | [Kessler-County-Land-Bank-Mac-Intel.zip](https://github.com/spielmanren-pixel/kessler-land-bank/releases/latest/download/Kessler-County-Land-Bank-Mac-Intel.zip) |
+| **Windows 10 / 11** | [Kessler-County-Land-Bank-Windows.exe](https://github.com/spielmanren-pixel/kessler-land-bank/raw/main/Kessler-County-Land-Bank-Windows.exe) |
+| **Mac** (2020 or newer, Apple chip) | [Kessler-County-Land-Bank-Mac.zip](https://github.com/spielmanren-pixel/kessler-land-bank/raw/main/Kessler-County-Land-Bank-Mac.zip) |
+| **Older Mac** (Intel chip) | [Kessler-County-Land-Bank-Mac-Intel.zip](https://github.com/spielmanren-pixel/kessler-land-bank/raw/main/Kessler-County-Land-Bank-Mac-Intel.zip) |
 
 (Not sure which Mac you have? Apple menu > About This Mac. "Chip: Apple M…" means the first one.)
 
@@ -34,6 +34,7 @@ About 1½–2 hours. Your progress is saved, so you can stop whenever you like.
 ## Good to know
 
 - **Playing again later:** open the app again. You carry on where you left off.
+- **The first start needs internet** (the game downloads about 65 MB). After that it works offline.
 - **Updates** install by themselves when you open the game (if you're online). Your progress is kept.
 - **Start over from the beginning:** press **Ctrl + Shift + Home** while the game is open.
 - **The game works offline.** Only the app's start-up checks for updates. Nothing about you is collected or sent.
